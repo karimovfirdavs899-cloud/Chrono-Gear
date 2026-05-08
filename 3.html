@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chrono Gear</title>
+
+<style>
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #7f858d);
+    color: #fff;
+    text-align: center;
+}
+
+/* MENU BUTTON */
+.menu-btn{
+    font-size: 25px;
+    cursor: pointer;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    cursor: pointer;
+    color: white;
+    z-index: 1001;
+    transition: 0.4s;;
+}
+.menu-btn.move{
+    transition: translateX(270px);
+}
+
+/* SIDEBAR */
+.sidebar{
+    position: fixed;
+    top: 0;
+    left: -250px;
+    width: 250px;
+    height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(118, 185, 255, 0.8); /*#76B9FF*/
+    box-shadow: 0 0 15px rgba(118, 185, 255, 0.3);
+    padding-top: 60px;
+    transition: 0.3s;
+}
+
+.sidebar a{
+    display: block;
+    color: white;
+    padding: 15px;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.sidebar a:hover{
+    background: #222;
+}
+
+.sidebar button {
+    background: transparent;
+    border: none;
+    display: block;
+    width: 100%;
+    text-align: left;
+    color: white;
+    padding: 15px;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    background: #222;
+}
+
+/* SECTION STYLE */
+section {
+    display: none;
+    padding: 80px 20px;
+}
+
+.section.active {
+    display: block;
+}
+
+/* SHOP */
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.card {
+   background: linear-gradient(135deg, #EDF1F5,#7f858d, #8B9EB2, #0D0D03);
+    padding: 25px;
+    border-radius: 100px 3px;
+    width: 150px;
+    box-shadow: 0 5px 25px #fff;
+    border: 1px solid #fff;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 80px 8px;
+}
+
+.product-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 14px;
+    color: #fff;
+}
+ .product-checkbox input {
+    background: rgba(255, 255, 255, 01);
+    border: 1px solid rgba(255, 255 ,255, 0.3);
+    border-radius: 12px;
+    padding: 12px 16px;
+    color: #001F55;
+    font-size: 14px;
+    outline: none;
+    backdrop-filter: blur(5px);
+    transition: all .3s ease;
+}
+.payment-box:focus{
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(118, 185, 255, 0.8); /*#76B9FF*/
+    box-shadow: 0 0 15px rgba(118, 185, 255, 0.3);
+}
+
+.payment-box input::placegolder{
+    color: rgba(0, 31, 85, 0.6); /*#001F55*/
+}
+button {
+    margin-top: 15px;
+    padding: 15px;
+    background: linear-gradient(135deg, #8B9EB2, #0D0D03);
+    color: white;
+    border: none;
+    border-radius: 50px 6px;
+    cursor: pointer;
+    box-shadow: 0 5px 25px #fff;
+    border: 1px solid #fff;
+}
+
+/* PAYMENT */
+/* OVERLAY (пасзаминаи тира) */
+.overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    z-index: 9998;
+}
+
+/* POPUP */
+.payment-box {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(98, 207, 250, 0.2);
+    backdrop-filter: blur(12px);
+    -wedkit-baclrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 25px;
+    border-radius: 20px;
+    width: 320px;
+    z-index: 9999;
+    box-shadow: 0 10px 30px #000;
+    color: #fff;
+}
+
+.payment-box h2 {
+    margin: 0 0 15px;
+}
+
+.payment-box button {
+    background: rgba(30, 90, 186, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50px 6px;
+    padding: 12px 30px;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: 0 4px 20px rgba(30, 90, 186, 0.1);
+    transition: all .3s ease;
+}
+.payment-box button:hover{
+    background: rgba(118, 185, 255, 0.6);
+    transition:  translateY(-2px);
+    box-shadow: 0 6px 25px rgba(118, 185, 255, 0.5);
+}
+.payment-box button:active{
+     background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(118, 185, 255, 0.8); /*#76B9FF*/
+    box-shadow: 0 0 15px rgba(118, 185, 255, 0.3);
+}
+
+.payment-box input {
+    background: rgba(255, 255, 255, 01);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    width: 80%;
+    padding: 5px;
+    margin: 5px 0;
+    border-radius: 5px;
+}
+
+.row {
+    display: flex;
+    gap: 10px;
+}
+
+.code-input {
+    display: flex;
+    gap: 5px;
+}
+
+.code-input input {
+    width: 15px;
+    height: 15px;
+    text-align: center;
+    font-size: 20px;
+}
+.social {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social img {
+    width: 20px;
+    height: 20px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.social img:hover {
+    transform: scale(1.2);
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+<div id="sidebar" class="sidebar">
+    <button class="nav-link active" onclick="showSection('home', this)">Watch Shop</button>
+    <button class="nav-link" onclick="showSection('shop', this)">Shop</button>
+    <button class="nav-link" onclick="showSection('Accessories', this)">Accessories</button>
+    <button class="nav-link" onclick="showSection('Gadgets', this)">Gadgets</button>
+    <button class="nav-link" onclick="showSection('premium', this)">Premium</button>
+    <button class="nav-link" onclick="showSection('discount', this)">Discount</button>
+    <button class="nav-link" onclick="showSection('contact', this)">Contact</button>
+    <button class="nav-link" onclick="showSection('Cart', this)">Cart</button>
+</div>
+
+<!-- HOME -->
+<section id="home" class="section active">
+    <h1>⌚ Watch Shop</h1>
+    <p>Хуш омадед ба мағозаи беҳтарин барои соатҳои брендӣ.</p>
+    <p>Коллексияи нави соатҳои люкс ва спортӣ бо нархҳои махсус.</p>
+    <div class="container">
+        <div class="card">
+            <img src="1/2006.1.jpeg" alt="Rolex">
+            <h3>Rolex</h3>
+            <p>$6,500</p>
+            <button onclick="buy('Rolex')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="1/2006.2.jpeg" alt="Omega">
+            <h3>Omega</h3>
+            <p>$3,200</p>
+            <button onclick="buy('Omega')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="1/2006.3.jpeg" alt="TAG Heuer">
+            <h3>TAG Heuer</h3>
+            <p>$5,000</p>
+            <button onclick="buy('TAG Heuer')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="1/2006.4.jpeg" alt="Reitlig">
+            <h3>REITLIG</h3>
+            <p>$7,700</p>
+            <button onclick="buy('REITLIG')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="1/2006.5.jpeg" alt="Audemars Piguet">
+            <h3>Audemars Piguet</h3>
+            <p>$6,999</p>
+            <button onclick="buy('Audemars Piguet')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="1/2006.6.jpeg" alt="TAG Heuer Carrera">
+            <h3>TAG Heuer Carrera</h3>
+            <p>$4,500</p>
+            <button onclick="buy('TAG Heuer Carrera')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="1/2006.7.jpeg" alt="Breitling Navitimer">
+            <h3>Breitling Navitimer</h3>
+            <p>$10,500</p>
+            <button onclick="buy('Breitling Navitimer')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="1/2006.8.jpeg" alt="Hublot">
+            <h3>Hublot</h3>
+            <p>$60,000</p>
+            <button onclick="buy('Hublot')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="1/2006.9.jpeg" alt="IWC Schaffhausen">
+            <h3>IWC Schaffhausen</h3>
+            <p>$40,600</p>
+            <button onclick="buy('IWC Schaffhausen')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="1/2006.10.jpeg" alt="Vacheron Constantine">
+            <h3>Vacheron Constantine</h3>
+            <p>$8,555</p>
+            <button onclick="buy('Vacheron Constantine')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="1/2006.11.jpg" alt="Patek Philippe">
+            <h3>Patek Philippe</h3>
+            <p>$15,654</p>
+            <button onclick="buy('Patek Philippe')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="1/2006.12.jpg" alt="Patek Philippe">
+            <h3>Patek Philippe</h3>
+            <p>$6,200</p>
+            <button onclick="buy('Patek Philippe')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="1/2006.7.jpeg" alt="Breitling Navitimer">
+            <h3>Breitling Navitimer</h3>
+            <p>$10,500</p>
+            <button onclick="buy('Breitling Navitimer')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="1/2006.8.jpeg" alt="Hublot">
+            <h3>Hublot</h3>
+            <p>$60,000</p>
+            <button onclick="buy('Hublot')">Buy</button>
+        </div>
+         <div class="card">
+            <img src="1/2006.7.jpeg" alt="Breitling">
+            <h3>Breitling</h3>
+            <p>$10,500</p>
+            <button onclick="buy('Breitling')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="1/2006.8.jpeg" alt="Hublot">
+            <h3>Hublot</h3>
+            <p>$60,000</p>
+            <button onclick="buy('Hublot')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="1/2006.9.jpeg" alt="IWC">
+            <h3>IWC Schaffhausen</h3>
+            <p>$40,600</p>
+            <button onclick="buy('IWC')">Buy</button>
+        </div>
+         <div class="card">
+        <img src="1/2006.1.jpeg" alt="Watch Band">
+        <h3>Premium Watch Band</h3>
+        <p>$150</p>
+        <button onclick="buy('Watch Band')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="1/2006.2.jpeg" alt="Watch Box">
+        <h3>Luxury Watch Box</h3>
+        <p>$120</p>
+        <button onclick="buy('Watch Box')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="1/2006.3.jpeg" alt="Watch Cleaner">
+        <h3>Watch Cleaner Kit</h3>
+        <p>$45</p>
+        <button onclick="buy('Watch Cleaner')">Buy</button>
+    </div>
+     <div class="card">
+        <img src="1/2006.10.jpeg" alt="Smart Watch">
+        <h3>Smart Watch</h3>
+        <p>$250</p>
+        <button onclick="buy('Smart Watch')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="1/2006.11.jpg" alt="Phone Charger">
+        <h3>Fast Charger</h3>
+        <p>$80</p>
+        <button onclick="buy('Charger')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="1/2006.12.jpg" alt="Wireless Earbuds">
+        <h3>Wireless Earbuds</h3>
+        <p>$120</p>
+        <button onclick="buy('Earbuds')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="1/2006.11.jpg" alt="Premium Watch 1">
+        <h3>Premium Watch 1</h3>
+        <p>$25,000</p>
+        <button onclick="buy('Premium 1')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="1/2006.12.jpg" alt="Premium Watch 2">
+        <h3>Premium Watch 2</h3>
+        <p>$35,000</p>
+        <button onclick="buy('Premium 2')">Buy</button>
+    </div>
+    </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop" class="section">
+    <h2>🥼 Shop</h2>
+    <p>Маҳсулотҳои бештар барои харид: либосҳои мардона ва бренди беҳтарин барои мардон</p>
+    <div class="container">
+        <div class="card">
+            <img src="3/2006.1.png" alt="Breitling">
+            <h3>Breitling</h3>
+            <p>$10,500</p>
+            <button onclick="buy('Breitling')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="3/2006.2.png" alt="Hublot">
+            <h3>Hublot</h3>
+            <p>$60,000</p>
+            <button onclick="buy('Hublot')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="3/2006.3.png" alt="IWC">
+            <h3>IWC Schaffhausen</h3>
+            <p>$40,600</p>
+            <button onclick="buy('IWC')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="3/2006.4.png" alt="Breitling">
+            <h3>Breitling</h3>
+            <p>$10,500</p>
+            <button onclick="buy('Breitling')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="3/2006.5.png" alt="Hublot">
+            <h3>Hublot</h3>
+            <p>$60,000</p>
+            <button onclick="buy('Hublot')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="3/2006.6.png" alt="IWC">
+            <h3>IWC Schaffhausen</h3>
+            <p>$40,600</p>
+            <button onclick="buy('IWC')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="3/2006.7.png" alt="Breitling">
+            <h3>Breitling</h3>
+            <p>$10,500</p>
+            <button onclick="buy('Breitling')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="3/2006.8.png" alt="Hublot">
+            <h3>Hublot</h3>
+            <p>$60,000</p>
+            <button onclick="buy('Hublot')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="3/2006.9.png" alt="IWC">
+            <h3>IWC Schaffhausen</h3>
+            <p>$40,600</p>
+            <button onclick="buy('IWC')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="3/2006.10.png" alt="Breitling">
+            <h3>Breitling</h3>
+            <p>$10,500</p>
+            <button onclick="buy('Breitling')">Buy</button>
+        </div>
+        <div class="card">
+            <img src="3/2006.11.png" alt="Hublot">
+            <h3>Hublot</h3>
+            <p>$60,000</p>
+            <button onclick="buy('Hublot')">Buy</button>
+        </div>
+        
+    </div>
+</section>
+
+<!-- ACCESSORIES -->
+<section id="Accessories" class="section">
+<h2> 🕶 Accessories</h2>
+<p>Айнакҳои зебо ва беҳтари брендҳо барои мардону бонувон.</p>
+<div class="container">
+    <div class="card">
+        <img src="2/2006.1.webp" alt="Watch Band">
+        <h3>Premium Watch Band</h3>
+        <p>$5000</p>
+        <button onclick="buy('Watch Band')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="2/2006.2.jpg" alt="Watch Box">
+        <h3>Luxury Watch Box</h3>
+        <p>$6.300</p>
+        <button onclick="buy('Watch Box')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="2/2006.3.jpeg" alt="Watch Cleaner">
+        <h3>Watch Cleaner Kit</h3>
+        <p>$4.500</p>
+        <button onclick="buy('Watch Cleaner')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="2/2006.4.jpeg" alt="Watch Cleaner">
+        <h3>Watch Cleaner Kit</h3>
+        <p>$4.999</p>
+        <button onclick="buy('Watch Cleaner')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="2/2006.5.jpeg" alt="Watch Cleaner">
+        <h3>Watch Cleaner Kit</h3>
+        <p>$6.198</p>
+        <button onclick="buy('Watch Cleaner')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="2/2006.6.jpeg" alt="Watch Cleaner">
+        <h3>Watch Cleaner Kit</h3>
+        <p>$3.500</p>
+        <button onclick="buy('Watch Cleaner')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="2/2006.7.jpeg" alt="Watch Cleaner">
+        <h3>Watch Cleaner Kit</h3>
+        <p>$9.999</p>
+        <button onclick="buy('Watch Cleaner')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="2/2006.8.jpeg" alt="Watch Cleaner">
+        <h3>Watch Cleaner Kit</h3>
+        <p>$6.888</p>
+        <button onclick="buy('Watch Cleaner')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="2/2006.9.jpeg" alt="Watch Cleaner">
+        <h3>AURIO</h3>
+        <p>$9.500</p>
+        <button onclick="buy('Watch Cleaner')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="2/2006.10.jpeg" alt="Watch Cleaner">
+        <h3>Watch Cleaner Kit</h3>
+        <p>$7.700</p>
+        <button onclick="buy('Watch Cleaner')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="2/2006.11.jpeg" alt="Watch Cleaner">
+        <h3>MONTROVE</h3>
+        <p>$4.450</p>
+        <button onclick="buy('Watch Cleaner')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="2/2006.12.jpeg" alt="Watch Cleaner">
+        <h3>CLASSIC</h3>
+        <p>$6.366</p>
+        <button onclick="buy('Watch Cleaner')">Buy</button>
+    </div><div class="card">
+        <img src="2/2006.13.jpeg" alt="Watch Cleaner">
+        <h3>LEGACY</h3>
+        <p>$4.500</p>
+        <button onclick="buy('Watch Cleaner')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="2/2006.14.jpeg" alt="Watch Cleaner">
+        <h3>NOBLE</h3>
+        <p>$10.000</p>
+        <button onclick="buy('Watch Cleaner')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="2/2006.15.jpeg" alt="Watch Cleaner">
+        <h3>AURORA</h3>
+        <p>$5.500</p>
+        <button onclick="buy('Watch Cleaner')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="2/2006.16.jpeg" alt="Watch Cleaner">
+        <h3>VANTAGE</h3>
+        <p>$3.300</p>
+        <button onclick="buy('Watch Cleaner')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="2/2006.17.jpeg" alt="Watch Cleaner">
+        <h3>ZENITA</h3>
+        <p>$6.250</p>
+        <button onclick="buy('Watch Cleaner')">Buy</button>
+    </div>
+</div>
+</section>
+
+<!-- GADGETS -->
+<section id="Gadgets" class="section">
+<h2>📱 Gadgets</h2>
+<p>Навошникҳои беҳтарин ва бо дизайни беҳтарин бо стилҳои беҳтраин.</p>
+<div class="container">
+    <div class="container">
+    <div class="card">
+        <img src="4/2006.1.png" alt="Discount 1">
+        <h3>Budget Watch 1</h3>
+        <p><s>$500</s> $250</p>
+        <button onclick="buy('Budget Watch 1')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="4/2006.2.png" alt="Discount 2">
+        <h3>Budget Watch 2</h3>
+        <p><s>$400</s> $180</p>
+        <button onclick="buy('Budget Watch 2')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="4/2006.3.png" alt="Discount 1">
+        <h3>Budget Watch 1</h3>
+        <p><s>$500</s> $250</p>
+        <button onclick="buy('Budget Watch 1')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="4/2006.4.png" alt="Discount 2">
+        <h3>Budget Watch 2</h3>
+        <p><s>$400</s> $180</p>
+        <button onclick="buy('Budget Watch 2')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="4/2006.5.png" alt="Discount 1">
+        <h3>Budget Watch 1</h3>
+        <p><s>$500</s> $250</p>
+        <button onclick="buy('Budget Watch 1')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="4/2006.6.png" alt="Discount 2">
+        <h3>Budget Watch 2</h3>
+        <p><s>$400</s> $180</p>
+        <button onclick="buy('Budget Watch 2')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="4/2006.7.png" alt="Discount 1">
+        <h3>Budget Watch 1</h3>
+        <p><s>$500</s> $250</p>
+        <button onclick="buy('Budget Watch 1')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="4/2006.8.png" alt="Discount 2">
+        <h3>Budget Watch 2</h3>
+        <p><s>$400</s> $180</p>
+        <button onclick="buy('Budget Watch 2')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="4/2006.9.png" alt="Discount 1">
+        <h3>Budget Watch 1</h3>
+        <p><s>$500</s> $250</p>
+        <button onclick="buy('Budget Watch 1')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="4/2006.10.png" alt="Discount 2">
+        <h3>Budget Watch 2</h3>
+        <p><s>$400</s> $180</p>
+        <button onclick="buy('Budget Watch 2')">Buy</button>
+    </div>
+</div>
+</section>
+
+<!-- PREMIUM -->
+<section id="premium" class="section">
+<h2>👑 Premium Collection</h2>
+<p>Коллексияи премиум ва люксурӣ.</p>
+<div class="container">
+    <div class="card">
+        <img src="2006.1.jpeg" alt="Premium Watch 1">
+        <h3>Premium Watch 1</h3>
+        <p>$25,000</p>
+        <button onclick="buy('Premium 1')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="2006.2.jpg" alt="Premium Watch 2">
+        <h3>Premium Watch 2</h3>
+        <p>$35,000</p>
+        <button onclick="buy('Premium 2')">Buy</button>
+    </div>
+</div>
+</section>
+
+<!-- DISCOUNT -->
+<section id="discount" class="section">
+<h2>🎉 Discount</h2>
+<p>Соатҳои бо тахфиф - то 50% дарамаз!</p>
+<div class="container">
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section">
+<h2>📞 Contact</h2>
+<p>Телефон: +992 936557800</p>
+<div class="container">
+    <div class="card">
+        <img src="" alt="Discount 1">
+        <h3>Budget Watch 1</h3>
+        <p><s>$500</s> $250</p>
+        <button onclick="buy('Budget Watch 1')">Buy</button>
+    </div>
+    <div class="card">
+        <img src="" alt="Discount 2">
+        <h3>Budget Watch 2</h3>
+        <p><s>$400</s> $180</p>
+        <button onclick="buy('Budget Watch 2')">Buy</button>
+    </div>
+</div>
+<div class="social">
+    <a href="https://www.instagram.com/USERNAME" target="_blank">
+        <img src="1/2006.20.webp" alt="Instagram" style="width: 70px; height: 40px;">
+    </a>
+    <a href="https://www.tiktok.com/@sherdil_0406?_r=1&_t=ZG-95q1zZ6evqb" target="_blank">
+        <img src="1/2006.21.png" alt="TikTok" style="width: 70px; height: 40px;">
+    </a>
+    <a href="https://www.youtube.com/@animation_0606-f?si=JgDE4aPeXS5lwTL0" target="_blank">
+        <img src="1/2006.23.webp" alt="YouTube" style="width: 60px; height: 40px;">
+    </a>
+    <a href="https://wa.me/992936557800" target="_blank">
+        <img src="1/2006.27.webp" alt="WhatsApp" style="width: 70px; height: 40px;">
+    </a>
+</div>
+</section>
+
+<!-- CART -->
+<section id="Cart" class="section">
+    <h2>🛒 Сабати харид</h2>
+    <p>Инҷо рӯйхати маҳсулотеро мебинед, ки интихоб кардаед.</p>
+    <div style="text-align: center; padding: 20px;">
+        <button onclick="openCart()" style="padding: 10px 18px; background: #3b7cff; color: #fff; border: none; border-radius: 8px; cursor: pointer;">Пур кардани сабат</button>
+    </div>
+    <div id="cartPreview" style="text-align: left; max-width: 700px; margin: 0 auto;">
+        <p>Барои идора кардани сабат ва фиристодани заказ, тугмаи боло пахш кунед.</p>
+    </div>
+</section>
+
+<!-- PAYMENT -->
+<!-- OVERLAY -->
+<div id="overlay" class="overlay" onclick="closePayment()"></div>
+
+<!-- PAYMENT POPUP -->
+<div class="payment-box" id="paymentBox">
+    <h2>🛒 Сабати харид </h2>
+    <div id="cartItems" style="text-align: left; max-height: 100px; overflow: auto; margin-bottom: 6px;"></div>
+    <input type="text" id="userName" placeholder="Your Name">
+    <input type="text" id="userPhone" placeholder="Phone Number">
+    <input type="text" id="address" placeholder="Адреси худро нависед">
+    <button onclick="sendOrder()">Заказ кардан</button>
+    
+</div>
+
+<script>
+    function toggleMenu(){
+    document.getElementById("sidebar").classList.toggle("show");
+    document.querySelector(".menu-btn").classList.toggle("move");
+}
+let cart = [];
+/* MENU */
+function toggleMenu(){
+    let sidebar = document.getElementById("sidebar");
+    sidebar.style.left = (sidebar.style.left === "0px") ? "-250px" : "0px";
+}
+/* SECTION NAVIGATION */
+function showSection(sectionId, button) {
+    document.querySelectorAll('section.section').forEach(sec => {
+        sec.classList.remove('active');
+    });
+
+    document.getElementById(sectionId).classList.add('active');
+
+    document.querySelectorAll('.sidebar button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    if(button) button.classList.add('active');
+
+    if (sectionId === 'Cart') {
+        renderCartPreview();
+    }
+}
+
+/* BUY BUTTON */
+function buy(product){
+    let existing = cart.find(item => item.name === product);
+    let details = getProductDetails(product);
+    if (existing) {
+        existing.selected = true;
+        existing.image = details.image;
+        existing.price = details.price;
+    } else {
+        cart.push({ name: product, selected: true, image: details.image, price: details.price });
+    }
+    renderCart();
+    document.getElementById("paymentBox").style.display = "block";
+    document.getElementById("overlay").style.display = "block";
+    alert(product + " ба сабат илова шуд! 🛒");
+}
+
+function initializeProductCheckboxes(){
+    document.querySelectorAll('.card').forEach(card => {
+        let title = card.querySelector('h3');
+        let button = card.querySelector('button');
+        if (!title || !button) return;
+        let name = title.innerText.trim();
+        let label = document.createElement('label');
+        label.className = 'product-checkbox';
+        let checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.checked = false;
+        checkbox.addEventListener('change', function () {
+            toggleProductSelection(name, this.checked);
+        });
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode('Select'));
+        card.insertBefore(label, button);
+    });
+}
+
+function toggleProductSelection(product, checked){
+    let index = cart.findIndex(item => item.name === product);
+    let details = getProductDetails(product);
+    if (checked) {
+        if (index === -1) {
+            cart.push({ name: product, selected: true, image: details.image, price: details.price });
+        } else {
+            cart[index].selected = true;
+            cart[index].image = details.image;
+            cart[index].price = details.price;
+        }
+    } else if (index !== -1) {
+        cart.splice(index, 1);
+    }
+    renderCart();
+}
+
+function getProductDetails(product){
+    let card = Array.from(document.querySelectorAll('.card')).find(card => {
+        let title = card.querySelector('h3');
+        return title && title.innerText.trim() === product;
+    });
+    if (!card) {
+        return { image: '', price: '' };
+    }
+    return {
+        image: card.querySelector('img')?.src || '',
+        price: card.querySelector('p')?.innerText.trim() || ''
+    };
+}
+
+function openCart(){
+    renderCart();
+    document.getElementById("paymentBox").style.display = "block";
+    document.getElementById("overlay").style.display = "block";
+}
+
+function renderCartPreview(){
+    let preview = document.getElementById("cartPreview");
+    if (!preview) return;
+    let selectedItems = cart.filter(item => item.selected);
+    if (selectedItems.length === 0) {
+        preview.innerHTML = '<p>Ҳоло ягон маҳсулот интихоб нашудааст.</p>';
+        return;
+    }
+    let html = `<p>Ҳамаи заказҳои интихобкардаатон (${selectedItems.length}):</p><div style="display: grid; gap: 12px;">`;
+    selectedItems.forEach(item => {
+        html += `<div style="display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; background: rgba(255,255,255,0.05);">
+            <img src="${item.image}" alt="${item.name}" style="width: 70px; height: 70px; object-fit: cover; border-radius: 10px;">
+            <div style="flex: 1;">
+                <strong style="display:block; margin-bottom: 4px;">${item.name}</strong>
+                <span style="color: #ffd700;">${item.price}</span>
+            </div>
+        </div>`;
+    });
+    html += '</div>';
+    preview.innerHTML = html;
+}
+
+/* CLOSE POPUP */
+function closePayment(){
+    document.getElementById("paymentBox").style.display = "none";
+    document.getElementById("overlay").style.display = "none";
+}
+
+/* WHATSAPP ORDER */
+function sendOrder(){
+    let name = document.getElementById("userName").value.trim();
+    let phoneUser = document.getElementById("userPhone").value.trim();
+    let address = document.getElementById("address").value.trim();
+
+    if(!name || !phoneUser || !address){
+        alert("❌ Ҳамаи майдонҳор пур кунед!");
+        return;
+    }
+    let activeItems = cart.filter(item => item.selected);
+    if(activeItems.length === 0){
+        alert("🛒 Сабат холи аст! Илтимос маҳсулотро интихоб кунед.");
+        return;
+    }
+    if(activeItems.length > 0){
+        let confirmSend = confirm("Оё интихоби шумо кофӣ аст? Агар ҳа, OK-ро пахш кунед. Агар не, боз интихоб кунед.");
+        if(!confirmSend){
+            return;
+        }
+    }
+
+    let message = "🛒 Закази нав: \n";
+    activeItems.forEach((item, index) => {
+        message += (index + 1) + ". " + item.name + "\n";
+        if (item.price) {
+            message += "   Нарх: " + item.price + "\n";
+        }
+        if (item.image) {
+            message += "   Тасвир: " + item.image + "\n";
+        }
+    })
+    message += "\nНоми харидор: " + name + "\n";
+    message += "Рақами телефон: " + phoneUser +  "\n";
+    message += "Суроға: " + address +  "\n";
+    message += "\nTime: " + new Date().toLocaleString();
+    let adminPhone = "992936557800";
+
+    let url = `https://wa.me/${adminPhone}?text=${encodeURIComponent(message)}`;
+    window.open(url, "_blank");
+
+    /* clear inputs */
+    cart = [];
+    document.getElementById("userName").value = "";
+    document.getElementById("userPhone").value = "";
+    document.getElementById("address").value = "";
+
+    closePayment();
+}
+function renderCart(){
+    let box=document.getElementById("cartItems");
+    box.innerHTML="";
+    renderCartPreview();
+     
+    if(cart.length === 0){
+        box.innerHTML = '<p>Сабат холӣ аст.</p>';
+        return;
+    }
+    cart.forEach((item, index) =>{
+        box.innerHTML += ` <div class="cart-row">
+            <label>
+                <input type="checkbox" ${item.selected ? 'checked' : ''} onchange="toggleItem(${index})">
+                ${item.name}
+            </label>
+            <button onclick="removeItem(${index})">❌</button>
+        </div>`;
+    });
+}
+
+function toggleItem(index){
+    if(cart[index]){
+        cart[index].selected = !cart[index].selected;
+        renderCart();
+    }
+}
+
+function removeItem(index){
+    cart.splice(index, 1);
+    renderCart();
+}
+
+window.addEventListener('DOMContentLoaded', initializeProductCheckboxes);
+</script>
+
+</body>
+</html>

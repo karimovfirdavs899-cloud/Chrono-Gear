@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="wrapper">
+    <form onsubmit="return sendCode()">
+        <h1>Forgot Password</h1>
+
+        <div class="input-box">
+            <input type="email" id="email" placeholder="Gmail">
+            <i class="bx bxs-user"></i>
+        </div>
+
+        <button type="submit" class="btn">Submit</button>
+
+        <p id="error" style="color:red;"></p>
+    </form>
+</div>
+
+<script>
+function sendCode() {
+    let email = document.getElementById("email").value;
+
+    if (email === "") {
+        document.getElementById("error").innerText = "Email ворид кун!";
+        return false;
+    }
+
+    // 🎯 код месозем (4 рақам)
+    let code = Math.floor(1000 + Math.random() * 9000);
+
+    // нигоҳ медорем
+    localStorage.setItem("code", code);
+
+    // гузаштан ба 4.html
+    window.location.href = "4.html";
+
+    return false;
+}
+</script>
+
+</body>
+</html>

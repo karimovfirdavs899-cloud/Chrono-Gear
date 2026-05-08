@@ -1,0 +1,90 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,  #8B9EB2, #0D0D03); /* ранги гулобии зебо */
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.verify-container {
+    width: 100%;
+    max-width: 420px;           /* мисли расми Login */
+}
+
+.title {
+    text-align: center;
+    color:    #8B9EB2, #0D0D03;
+    font-size: 28px;
+    margin-bottom: 25px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.code-box {
+    background:  #8B9EB2, #0D0D03;  /* ранги сафед бо каме шаффоф */
+    padding: 35px 30px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px #fff;
+    border: 1px solid #fff;
+    text-align: center;
+}
+
+.show-code {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+#codeValue {
+    color: #fff3;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 2px solid  #FFFCCE;
+    border-radius: 10px;
+    font-size: 16px;
+    text-align: center;
+    transition: all 0.3s;
+}
+
+input:focus {
+    border-color:  #FF3B3B;
+    outline: none;
+    box-shadow: 0 0 0 3px  #FFB3B3;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    background:   #FFFCCE;
+    color:   #000;
+    border: none;
+    border-radius: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+button:hover {
+    background:  #FFB38A;
+    transform: translateY(-2px);
+}
+
+.error-message {
+    margin-top: 15px;
+    min-height: 20px;
+    font-weight: 500;
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тасдиқи код</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+
+    <div class="verify-container">
+        
+        <h2 class="title">Тасдиқи код</h2>
+
+        <div class="code-box">
+            <p id="showCode" class="show-code">Коди шумо: <span id="codeValue"></span></p>
+            
+            <input type="text" id="userCode" placeholder="Кодро ворид кун" maxlength="6">
+            
+            <button onclick="checkCode()">Тасдиқ</button>
+
+            <p id="error" class="error-message"></p>
+        </div>
+    </div>
+
+<script>
+// Кодро аз localStorage мегирем
+let code = localStorage.getItem("code");
+
+if (code) {
+    document.getElementById("codeValue").innerText = code;
+} else {
+    document.getElementById("showCode").innerText = "Код ёфт нашуд!";
+}
+
+// Функсияи санҷиш
+function checkCode() {
+    let userCode = document.getElementById("userCode").value.trim();
+
+    if (userCode === code) {
+        alert("Код дуруст!");
+        let newPass = prompt("Пароли навро ворид кунед:");
+        if (newPass) {
+            localStorage.setItem("password", newPass);
+            alert("Парол тағйир ёфт!");
+        }
+        localStorage.removeItem("code");
+        window.location.href = "index.html";
+    } else {
+        document.getElementById("error").innerText = "Код нодуруст!";
+        document.getElementById("error").style.color = "red";
+    }
+}
+</script>
+
+</body>
+</html>

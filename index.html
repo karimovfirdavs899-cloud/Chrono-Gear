@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="wrapper">
+    <form onsubmit="return checkLogin()">
+        <h1>Login</h1>
+
+        <div class="input-box">
+            <input type="email" id="Gmail" placeholder="Gmail">
+            <i class="bx bxs-user"></i>
+        </div>
+
+        <div class="input-box">
+            <input type="password" id="password" placeholder="Password">
+            <i class="bx bxs-lock-alt"></i>
+        </div>
+
+        <div class="remember-forget">
+            <label><input type="checkbox"> Remember me</label>
+            <a href="2.html">Forgot Password?</a>
+        </div>
+        <a href="https://account.google.com/" target="_blank">
+                 <img src="1/2006.24.webp" style="height: 50px; height: 35px;">
+            </a> 
+        <a href="https://github.com/login" target="_blank">
+                 <img src="1/2006.25.png" style="height:  50px; height: 30px;">
+            </a> 
+        <a href="https://twitter.com/login" target="_blank">
+                 <img src="1/200.26.webp" style="height: 50px; height: 35px;">
+            </a> 
+
+        <!-- ❗ onclick-ро гирифтем -->
+        <button type="submit" class="btn">Submit</button>
+
+        <p id="error" style="color:red;"></p>
+
+         <div class="register-link">
+            <a href="5.html">Don't have an account?</a>
+        </div>
+    </form>
+</div>
+<script>
+    window.onload = function() {
+        if (localStorage.getItem("isLoggedIn") === "true"){
+            window.location.href="3.html";
+        }
+    };
+function checkLogin() {
+    let user = document.getElementById("Gmail").value;
+    let pass = document.getElementById("password").value;
+    let savedPass = localStorage.getItem("password") || "1234";
+
+    if (user === "karimovfirdavs899@gmail.com" && pass === savedPass) {
+        localStorage.setItem("isLoggedIn", "true");
+        window.location.href = "3.html";
+        return false;
+    }
+    else {
+        document.getElementById("error").innerText = "Маълумот нодуруст!";
+        return false;
+    }
+}
+</script>
+</body>
+</html>
